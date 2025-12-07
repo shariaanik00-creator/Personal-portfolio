@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHARIA ARAFAT ANIK - Dynamic Portfolio</title>
+  <!-- Tailwind CSS Load -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-start: #0f172a; /* Slate 900 */
+      --bg-end: #1e293b;   /* Slate 800 */
+      --surface-color: #1e293b;
+      --text-color: #e2e8f0; /* Slate 200 */
+      --primary-color: #3b82f6; /* Blue 500 */
+      --secondary-surface: #334155; /* Slate 700 for depth */
+      --accent-color: #a855f7; /* Violet 500 for secondary highlight */
+    }
+    
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    }
+    
+    /* Global Card Style */
+    .card {
+      background-color: var(--surface-color);
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth transition for dynamic changes */
+      border: 1px solid transparent;
+    }
+    
+    .card:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+    }
+
+    /* 1. Base State (Initial hidden/closed state) */
+    .section-observer {
+      opacity: 0;
+      transform: translateY(40px) scale(0.98);
+      filter: blur(5px);
+    }
+    
+    /* 2. Visible State (Opening Animation triggered by Intersection Observer) */
+    .section-observer.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* 3. Closing Animation (When leaving viewport - smoother exit) */
+    .section-observer {
+      transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Apply transition to all states */
+    }
+
+    /* Hero entrance animation (unique and immediate) */
+    @keyframes heroLoad {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #hero-name, #hero-title {
+        animation: heroLoad 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    #hero-name { animation-delay: 0.2s; }
+    #hero-title { animation-delay: 0.4s; }
+
+    /* Timeline Styling */
+    .timeline-dot {
+      background-color: var(--primary-color);
+      box-shadow: 0 0 10px var(--primary-color);
+    }
+    
+    .timeline-line {
+      background-color: var(--secondary-surface);
+    }
+
+    /* Email CTA Button Style */
+    .email-cta {
+        background: var(--primary-color);
+        transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .email-cta:hover {
+        background: var(--accent-color);
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+    }
+  </style>
+ </head>
+ <body class="gradient-bg min-h-screen">
+  <div id="app" class="w-full min-h-full text-white">
+    <div class="max-w-4xl mx-auto p-4 sm:p-8 lg:p-12">
+
+        <!-- Header/Hero Section -->
+        <header class="text-center py-16 sm:py-24">
+            <h1 id="hero-name" class="text-5xl sm:text-7xl font-extrabold tracking-tight opacity-0" style="color: var(--text-color);">
+                SHARIA ARAFAT ANIK
+            </h1>
+            <p id="hero-title" class="text-xl sm:text-2xl mt-4 font-semibold text-blue-400 opacity-0">
+                E-COMMERCE MODERATOR
+            </p>
+        </header>
+
+        <!-- Main Content (All sections in sequence) -->
+        <main class="space-y-10">
+
+            <!-- 1. PROFILE Section (About me) -->
+            <section id="profile" class="p-6 rounded-xl card section-observer" data-section="profile">
+                <h2 class="text-2xl font-bold mb-5 tracking-wider text-blue-400">1. PROFILE (ABOUT ME)</h2>
+                <p class="text-base leading-relaxed">
+                    I am a responsible and communicative individual with experience in managing online pages and maintaining customer engagement. As a page moderator, I handle inquiries, solve customer issues, and ensure smooth communication between the brand and its audience. I enjoy working in dynamic environments and always aim to represent the brand professionally.
+                </p>
+            </section>
+            
+            <!-- 2. SKILLS Section -->
+            <section id="skills" class="p-6 rounded-xl card section-observer" data-section="skills">
+                <h2 class="text-2xl font-bold mb-5 tracking-wider text-blue-400">2. SKILLS</h2>
+                <ul class="space-y-3 list-none text-lg">
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✔</span> Customer Service Communication
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✔</span> Facebook & Messenger Management
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✔</span> Courier Management
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✔</span> Order Management
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✔</span> Typing (Bangla & English)
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 3. WORK EXPERIENCE Section -->
+            <section id="experience" class="p-6 rounded-xl card section-observer" data-section="experience">
+                <h2 class="text-2xl font-bold mb-8 tracking-wider text-blue-400">3. WORK EXPERIENCE</h2>
+
+                <div class="relative pl-6">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-[11px] top-0 bottom-0 w-0.5 timeline-line"></div>
+                    
+                    <!-- Experience Item 1 -->
+                    <div class="relative mb-8">
+                        <!-- Dot -->
+                        <div class="absolute -left-6 top-0 w-5 h-5 rounded-full timeline-dot border-2 border-slate-900"></div>
+                        
+                        <h3 class="text-xl font-bold">Marketing Manager & Specialist</h3>
+                        <p class="text-sm font-semibold text-gray-400 mb-2">E-commerce Institution</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-300 ml-4">
+                            <li>Daily response to customer messages and comments.</li>
+                            <li>Order confirmation & follow up.</li>
+                            <li>Problem solving and basic customer support via inbox/call.</li>
+                            <li>Customer care support.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Experience Item 2 -->
+                    <div class="relative mb-0">
+                        <!-- Dot -->
+                        <div class="absolute -left-6 top-0 w-5 h-5 rounded-full timeline-dot border-2 border-slate-900"></div>
+                        
+                        <h3 class="text-xl font-bold">Courier management</h3>
+                        <p class="text-sm font-semibold text-gray-400 mb-2">Logistics Support</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-300 ml-4">
+                            <li>Courier related problem solving.</li>
+                            <li>Customer care support.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. EDUCATION Section -->
+            <section id="education" class="p-6 rounded-xl card section-observer" data-section="education">
+                <h2 class="text-2xl font-bold mb-8 tracking-wider text-blue-400">4. EDUCATION</h2>
+                
+                <div class="space-y-6">
+                    <!-- Education Item 1 -->
+                    <div>
+                        <div class="flex justify-between items-start flex-wrap">
+                            <h3 class="text-xl font-bold">SONAGAZI ISLAMIA KAMIL MASTER'S MADRASAH</h3>
+                            <span class="text-sm text-gray-400 font-medium">2021 - 2024</span>
+                        </div>
+                        <p class="text-base text-gray-300 mt-1">GPA: 3.38</p>
+                    </div>
+
+                    <!-- Education Item 2 -->
+                    <div>
+                        <div class="flex justify-between items-start flex-wrap">
+                            <h3 class="text-xl font-bold">RAMPIR NASIR MEMORIAL DEGREE COLLEGE</h3>
+                            <span class="text-sm text-gray-400 font-medium">2024 - present</span>
+                        </div>
+                        <p class="text-base text-gray-300 mt-1">Ongoing</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 5. LANGUAGES Section (As per request: after Education) -->
+            <section id="languages" class="p-6 rounded-xl card section-observer" data-section="languages">
+                <h2 class="text-2xl font-bold mb-5 tracking-wider text-blue-400">5. LANGUAGES</h2>
+                <div class="space-y-3 text-lg">
+                    <p><strong>Bengali:</strong> Native</p>
+                    <p><strong>English:</strong> Good</p>
+                </div>
+            </section>
+
+
+            <!-- 6. CONTACT INFO (As per request: last main category) -->
+            <section id="contact-info" class="p-6 rounded-xl card section-observer" data-section="contact-info">
+                <h2 class="text-2xl font-bold mb-5 tracking-wider text-blue-400">6. CONTACT INFO</h2>
+                <div class="space-y-3 text-lg">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl text-blue-500">📞</span>
+                        <span>+880 16051-77677</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl text-blue-500">📧</span>
+                        <!-- The mailto: protocol ensures the user's email client opens -->
+                        <a href="mailto:shariaanik00@gmail.com" class="hover:underline">shariaanik00@gmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl text-blue-500">📍</span>
+                        <span>Feni, sonagazi</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- CONTACT CTA SECTION (Explicitly last, full width) -->
+        <section id="contact-cta" class="w-full py-16 mt-12 section-observer" data-section="contact-cta">
+            <div class="max-w-4xl mx-auto text-center p-8 rounded-xl card">
+                <h2 class="text-3xl font-bold mb-6 tracking-wider" style="color: var(--accent-color);">LET'S CONNECT</h2>
+                <p class="text-lg mb-8 text-gray-300">
+                    If you are looking for a dedicated E-Commerce Moderator, feel free to reach out.
+                </p>
+                
+                <!-- Email Box/Button - Uses mailto: protocol -->
+                <a href="mailto:shariaanik00@gmail.com"
+                   class="email-cta inline-flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-4 rounded-xl font-bold text-lg shadow-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    EMAIL ME
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 mt-12 border-t border-slate-700">
+            <p class="text-sm text-gray-500">
+                &copy; 2024 SHARIA ARAFAT ANIK. All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+  </div>
+
+  <script>
+    // Intersection Observer for dynamic scroll animations (Opening and Closing)
+    document.addEventListener('DOMContentLoaded', () => {
+      // Determines when the element is considered "in view"
+      const observerOptions = {
+        root: null, 
+        rootMargin: '0px',
+        threshold: 0.1 // Trigger when 10% of the element is visible
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Opening Animation (When element comes into view)
+            entry.target.classList.add('visible');
+          } else {
+            // Closing Animation (When element scrolls out of view)
+            entry.target.classList.remove('visible');
+          }
+        });
+      }, observerOptions);
+
+      // Target all sections marked for observation
+      document.querySelectorAll('.section-observer').forEach(section => {
+        observer.observe(section);
+      });
+    });
+  </script>
+ </body>
+</html>
